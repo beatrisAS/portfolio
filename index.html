@@ -296,6 +296,152 @@ footer .lead { max-width: 66ch; }
   .cta .btn { width: 100%; text-align: center; }
 }
 
+
+/* Indicadores de destaque: cartões mais refinados, compactos e alinhados à identidade visual. */
+.metrics-section .split {
+  align-items: stretch;
+  gap: clamp(16px, 2.2vw, 24px);
+}
+.metrics-section .split .facts {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  gap: 12px;
+  min-width: 0;
+}
+.metrics-section .fact {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  align-items: center;
+  gap: 15px;
+  min-height: 82px;
+  padding: 13px 18px 13px 16px;
+  border: 1px solid color-mix(in srgb, var(--blue) 23%, var(--line));
+  border-radius: 19px;
+  background:
+    linear-gradient(115deg,
+      color-mix(in srgb, var(--blue) 11%, var(--panel)),
+      color-mix(in srgb, var(--coral) 7%, var(--panel)) 72%,
+      color-mix(in srgb, var(--teal) 8%, var(--panel)));
+  -webkit-backdrop-filter: blur(16px) saturate(1.35);
+  backdrop-filter: blur(16px) saturate(1.35);
+  box-shadow:
+    0 12px 28px -22px color-mix(in srgb, var(--blue) 75%, transparent),
+    inset 0 1px 0 rgba(255,255,255,.48);
+  transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease;
+}
+.metrics-section .fact::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  left: 0;
+  top: 15px;
+  bottom: 15px;
+  width: 3px;
+  border-radius: 0 99px 99px 0;
+  background: linear-gradient(180deg, var(--blue), var(--coral));
+  opacity: .9;
+}
+.metrics-section .fact::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  width: 145px;
+  height: 145px;
+  right: -72px;
+  top: -82px;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--blue) 20%, transparent), transparent 68%);
+  pointer-events: none;
+}
+.metrics-section .fact b {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  justify-self: start;
+  min-width: 104px;
+  padding: 10px 11px;
+  border: 1px solid color-mix(in srgb, var(--blue) 25%, transparent);
+  border-radius: 13px;
+  background: color-mix(in srgb, var(--blue) 13%, transparent);
+  color: var(--blue);
+  font: 800 25px/1 "Bricolage Grotesque", system-ui, sans-serif;
+  letter-spacing: -.045em;
+  white-space: nowrap;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.28);
+}
+.metrics-section .fact span {
+  position: relative;
+  z-index: 1;
+  display: block;
+  max-width: 36ch;
+  color: var(--mute);
+  font-size: 13px;
+  line-height: 1.48;
+  font-weight: 500;
+}
+.metrics-section .fact:nth-child(2) b {
+  min-width: 104px;
+  font-size: 17px;
+  letter-spacing: -.02em;
+}
+.metrics-section .fact:nth-child(2)::before {
+  background: linear-gradient(180deg, var(--teal), var(--blue));
+}
+.metrics-section .fact:nth-child(2)::after {
+  background: radial-gradient(circle, color-mix(in srgb, var(--teal) 20%, transparent), transparent 68%);
+}
+.metrics-section .fact:nth-child(2) b {
+  color: var(--teal);
+  border-color: color-mix(in srgb, var(--teal) 27%, transparent);
+  background: color-mix(in srgb, var(--teal) 12%, transparent);
+}
+.metrics-section .fact:hover {
+  transform: translateY(-3px);
+  border-color: color-mix(in srgb, var(--blue) 42%, var(--line));
+  box-shadow:
+    0 17px 32px -22px color-mix(in srgb, var(--blue) 85%, transparent),
+    inset 0 1px 0 rgba(255,255,255,.55);
+}
+@media (max-width: 800px) {
+  .metrics-section .split { align-items: stretch; }
+  .metrics-section .split .facts { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 560px) {
+  .metrics-section .split .facts { gap: 10px; }
+  .metrics-section .fact {
+    grid-template-columns: 96px minmax(0, 1fr);
+    min-height: 76px;
+    gap: 11px;
+    padding: 11px 13px 11px 14px;
+    border-radius: 16px;
+  }
+  .metrics-section .fact b,
+  .metrics-section .fact:nth-child(2) b {
+    min-width: 88px;
+    padding: 9px 7px;
+    font-size: 21px;
+  }
+  .metrics-section .fact:nth-child(2) b { font-size: 15px; }
+  .metrics-section .fact span { font-size: 12px; line-height: 1.42; }
+}
+@media (max-width: 360px) {
+  .metrics-section .fact {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 12px;
+  }
+  .metrics-section .fact b,
+  .metrics-section .fact:nth-child(2) b {
+    min-width: 0;
+    justify-self: start;
+  }
+}
 </style>
 </head>
 <body>
@@ -306,7 +452,7 @@ footer .lead { max-width: 66ch; }
 <main class="wrap" id="conteudo">
 <header class="hero" id="inicio">
   <div>
-    <div class="hero-topline"><span class="hero-name">Beatris Antunes Silva</span><span class="pill live">Disponível para oportunidades em Dados e BI</span></div>
+    <div class="hero-topline"><span class="hero-name">Beatris Antunes Silva</span><span class="pill live">Disponível para oportunidades em Dados e IA</span></div>
     <h1>Transformo dados em <span>inteligência</span> e tecnologia em <span>soluções</span>.</h1>
     <p>Desenvolvo soluções orientadas por dados, inteligência artificial e tecnologia para transformar desafios em resultados.</p>
     <div class="hero-meta"><span>São Paulo, SP</span><span class="meta-separator">•</span><span>Dados · Machine Learning · Tecnologia</span></div>
@@ -343,7 +489,7 @@ footer .lead { max-width: 66ch; }
 
 <section id="curriculo">
   <div class="section-kicker">TRAJETÓRIA</div><h2>Experiência e formação</h2>
-  <p class="lead">Minha trajetória combina análise de dados, automação e desenvolvimento de sistemas. Busco oportunidades em Dados, Business Intelligence e áreas relacionadas à tecnologia, em nível júnior.</p>
+  <p class="lead">Minha trajetória combina análise de dados, automação e desenvolvimento de sistemas. Busco oportunidades em Dados, IA e áreas relacionadas à tecnologia, em nível júnior.</p>
   <p><a class="btn p" id="cv2" href="#curriculo">Baixar currículo completo (PDF)</a></p>
   <div class="tl" id="tl"></div>
   <h3 class="sub">Formação</h3>
