@@ -2,11 +2,12 @@
 
 Portfólio pessoal de **Beatris Antunes Silva**, com foco em **Análise de Dados e IA**. Reúne os projetos do GitHub, organizados por área, e liga cada um às experiências do currículo.
 
-**Site:** https://beatrisas.github.io
+**Site:** https://beatrisantunes.vercel.app
 
 ## O que tem no site
 
-- **Hero com gráfico** dos repositórios públicos por tema (Python, C# e .NET, SQL, Java, Web e PHP).
+- **Topo com foto e apresentação**, com botões para ver os projetos e baixar o currículo em PDF.
+- **Métricas e gráfico** dos repositórios públicos por tema (Python, C# e .NET, SQL, Java, Web e PHP).
 - **Projetos em destaque**, com descrição, resultados, tecnologias e link para o repositório:
   - Retentiva (previsão de churn com Python, Streamlit e CI)
   - Compre+ (modelagem dimensional em MySQL)
@@ -19,13 +20,12 @@ Portfólio pessoal de **Beatris Antunes Silva**, com foco em **Análise de Dados
 - **Demais repositórios** agrupados por tema.
 - **Currículo na página**, com experiências, formação, competências, cursos e certificados.
 - **Ligação entre currículo e projetos:** cada experiência e cada competência filtra os projetos relacionados.
-- **Botão para baixar o currículo em PDF.**
 - **Visual moderno** em tons pastel, com cartões de vidro, fundo animado, efeitos ao rolar e modo claro e escuro automático.
 - Layout responsivo, para celular e computador.
 
 ## Tecnologias
 
-HTML, CSS e JavaScript puros, em um único arquivo, sem frameworks nem etapa de build. Usa as fontes Bricolage Grotesque e IBM Plex Sans, do Google Fonts.
+HTML, CSS e JavaScript puros, em um único arquivo, sem frameworks nem etapa de build. Usa as fontes Bricolage Grotesque e IBM Plex Sans, do Google Fonts. A foto fica embutida no próprio `index.html`.
 
 ## Estrutura
 
@@ -50,7 +50,7 @@ Depois acesse http://localhost:8000.
 
 ## Como personalizar
 
-Tudo fica no início do bloco `<script>` do `index.html`:
+Quase tudo fica no início do bloco `<script>` do `index.html`:
 
 | O que mudar | Onde |
 |---|---|
@@ -59,21 +59,29 @@ Tudo fica no início do bloco `<script>` do `index.html`:
 | Demais repositórios | lista `MORE` |
 | Experiências profissionais | lista `JOBS` |
 | Competências | lista `SK` |
-| Gráfico do topo | lista `BARS` |
+| Gráfico de temas | lista `BARS` |
+| Foto | atributo `src` da imagem dentro de `<div class="portrait">` |
 | Cores | variáveis CSS no início de `<style>` (`--blue`, `--coral`, `--teal`, `--bg`) |
 
 Para ligar um projeto a uma experiência, use a mesma chave (`gen`, `dataprev`, `fitec`, `central`, `aws`, `ml`, `univesp`, `etec`) no campo `k` do projeto e no campo `k` da experiência.
 
 ## Publicação
 
-### GitHub Pages
+O site está publicado na **Vercel**, ligado a este repositório. Para atualizar:
+
+1. Edite o `index.html` (ou troque o PDF do currículo).
+2. Faça o commit e o push para a branch `main`.
+3. A Vercel publica a nova versão sozinha, em cerca de um minuto.
+
+### Outras formas de publicar
+
+**GitHub Pages**
 
 1. Crie o repositório público `beatrisAS.github.io`.
 2. Envie o `index.html` e o PDF do currículo.
 3. Em **Settings → Pages**, escolha a branch `main` e a pasta `/ (root)`.
-4. O site fica no ar em poucos minutos.
 
-### Vercel
+**Vercel, do zero**
 
 1. Entre na Vercel com a conta do GitHub.
 2. Clique em **Add New → Project** e escolha este repositório.
